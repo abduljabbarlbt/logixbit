@@ -17,7 +17,7 @@ import { PRODUCTS, SERVICES } from "@/lib/site-data";
 const linkClass =
   "rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-foreground";
 
-export function Logo({ className = "h-9" }: { className?: string }) {
+export function Logo({ className = "h-11" }: { className?: string }) {
   return (
     <img
       src={logo.url}

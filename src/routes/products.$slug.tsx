@@ -29,7 +29,7 @@ export const Route = createFileRoute("/products/$slug")({
   },
   component: ProductPage,
   notFoundComponent: () => <Missing />,
-  errorComponent: ({ error }: ErrorComponentProps) => <Missing message={error.message} />,
+  errorComponent: ({ error }: ErrorComponentProps) => <Missing message={error instanceof Error ? error.message : "error"} />,
 });
 
 function Missing({ message }: { message?: string }) {

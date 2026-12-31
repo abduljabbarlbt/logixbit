@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Site structure
+- Site copy and lists (services, products, case studies, offices, contact details) live in `src/lib/site-data.ts`; pages read from it. Why: one place to edit content shared by the menu, home page, detail pages and footer.
+- The shared header and footer render in `src/routes/__root.tsx`; shared page pieces live in `src/components/site/`. Why: every page gets the same navigation.
+- The contact form submits through `src/lib/contact.functions.ts`, which stores the row and then emails the project owner; its rules are in `src/lib/contact-schema.ts` and tested in `src/test/contact-schema.test.ts`. Why: a submission must be saved before anything else happens.

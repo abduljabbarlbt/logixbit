@@ -105,9 +105,9 @@ function LeadForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <div>
-        <Label htmlFor="fullName">Full Name*</Label>
+        <Label htmlFor="lead-fullName">Full Name*</Label>
         <Input
-          id="fullName"
+          id="lead-fullName"
           name="fullName"
           type="text"
           autoComplete="name"
@@ -119,9 +119,9 @@ function LeadForm() {
         {err("fullName")}
       </div>
       <div>
-        <Label htmlFor="contact">Work Email or WhatsApp Number*</Label>
+        <Label htmlFor="lead-contact">Work Email or WhatsApp Number*</Label>
         <Input
-          id="contact"
+          id="lead-contact"
           name="contact"
           type="text"
           placeholder="you@company.com or +1 555 012 3456"
@@ -132,9 +132,9 @@ function LeadForm() {
         {err("contact")}
       </div>
       <div>
-        <Label htmlFor="service">What Are You Looking For?*</Label>
+        <Label htmlFor="lead-service">What Are You Looking For?*</Label>
         <Select value={service} onValueChange={setService}>
-          <SelectTrigger id="service" aria-invalid={!!errors.service} className="mt-2 h-11 w-full">
+          <SelectTrigger id="lead-service" aria-invalid={!!errors.service} className="mt-2 h-11 w-full">
             <SelectValue placeholder="Select an option" />
           </SelectTrigger>
           <SelectContent>
@@ -148,9 +148,9 @@ function LeadForm() {
         {err("service")}
       </div>
       <div>
-        <Label htmlFor="budget">Estimated Budget (Optional)</Label>
+        <Label htmlFor="lead-budget">Estimated Budget (Optional)</Label>
         <Select value={budget} onValueChange={setBudget}>
-          <SelectTrigger id="budget" className="mt-2 h-11 w-full">
+          <SelectTrigger id="lead-budget" className="mt-2 h-11 w-full">
             <SelectValue placeholder="Select a range" />
           </SelectTrigger>
           <SelectContent>
@@ -163,9 +163,9 @@ function LeadForm() {
         </Select>
       </div>
       <div>
-        <Label htmlFor="details">Project Details*</Label>
+        <Label htmlFor="lead-details">Project Details*</Label>
         <Textarea
-          id="details"
+          id="lead-details"
           name="details"
           rows={4}
           maxLength={3000}
