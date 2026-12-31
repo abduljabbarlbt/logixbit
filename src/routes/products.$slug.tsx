@@ -2,8 +2,9 @@ import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tans
 import { ArrowRight, Check } from "lucide-react";
 
 import { Pill, container } from "@/components/site/Section";
+import { DetailSection } from "@/components/site/DetailSection";
 import { Button } from "@/components/ui/button";
-import { PRODUCTS } from "@/lib/site-data";
+import { PRODUCT_DETAILS, PRODUCTS } from "@/lib/site-data";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
@@ -47,6 +48,7 @@ function ProductPage() {
   const { slug } = Route.useParams();
   const product = PRODUCTS.find((p) => p.slug === slug);
   if (!product) return <Missing />;
+  const detail = PRODUCT_DETAILS[slug];
   const others = PRODUCTS.filter((p) => p.slug !== slug);
   return (
     <>
@@ -87,7 +89,8 @@ function ProductPage() {
           </div>
         </div>
       </section>
-      <section className="py-16">
+      {detail ? <DetailSection eyebrow="Product Details" detail={detail} tone="teal" /> : null}
+      <section className="border-t border-border bg-surface py-16">
         <div className={container}>
           <h2 className="text-2xl font-bold">More ready-to-launch products</h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

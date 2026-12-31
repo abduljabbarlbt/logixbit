@@ -2,8 +2,9 @@ import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tans
 import { ArrowRight, Check } from "lucide-react";
 
 import { container } from "@/components/site/Section";
+import { DetailSection } from "@/components/site/DetailSection";
 import { Button } from "@/components/ui/button";
-import { SERVICES } from "@/lib/site-data";
+import { SERVICE_DETAILS, SERVICES } from "@/lib/site-data";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
@@ -47,6 +48,7 @@ function ServicePage() {
   const { slug } = Route.useParams();
   const service = SERVICES.find((s) => s.slug === slug);
   if (!service) return <Missing />;
+  const detail = SERVICE_DETAILS[slug];
   const others = SERVICES.filter((s) => s.slug !== slug);
   return (
     <>
@@ -86,7 +88,8 @@ function ServicePage() {
           </div>
         </div>
       </section>
-      <section className="py-16">
+      {detail ? <DetailSection eyebrow="Service Details" detail={detail} tone="primary" /> : null}
+      <section className="border-t border-border bg-surface py-16">
         <div className={container}>
           <h2 className="text-2xl font-bold">More from Logixbit</h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-3">

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 
+import { Testimonials } from "@/components/site/Testimonials";
 import { container } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import { OFFICES, STATS } from "@/lib/site-data";
@@ -72,6 +73,7 @@ function AboutPage() {
           </div>
         </div>
       </section>
+      <Testimonials className="border-t border-border bg-surface" />
     </>
   );
 }
